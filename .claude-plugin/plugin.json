@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "speqq",
+  "displayName": "Speqq",
+  "version": "1.0.0",
+  "description": "Connect Claude to Speqq: search your company's connected tools, read documents, and run your Speqq goals, agents and skills from Claude.",
+  "author": {
+    "name": "Speqq",
+    "url": "https://speqq.com"
+  },
+  "homepage": "https://speqq.com/docs/mcp",
+  "repository": "https://github.com/speqqai/speqq-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://speqq.com/privacy",
+  "keywords": ["speqq", "mcp", "knowledge", "search", "automation", "startups"],
+  "mcpServers": {
+    "speqq": {
+      "type": "http",
+      "url": "https://speqq.com/mcp"
+    }
+  }
+}

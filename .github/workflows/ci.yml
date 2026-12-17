@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifests, skills and README
+        run: python3 scripts/validate.py
+      - name: Package the OpenAI plugin
+        run: scripts/package-openai.sh

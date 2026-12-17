@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "speqq",
+  "description": "Speqq's plugin marketplace.",
+  "owner": {
+    "name": "Speqq",
+    "url": "https://speqq.com"
+  },
+  "plugins": [
+    {
+      "name": "speqq",
+      "description": "Connect Claude to Speqq: search your company's connected tools, read documents, and run your Speqq goals, agents and skills.",
+      "author": {
+        "name": "Speqq"
+      },
+      "homepage": "https://speqq.com/docs/mcp",
+      "category": "productivity",
+      "source": "./"
+    }
+  ]
+}

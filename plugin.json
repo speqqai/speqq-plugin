@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "speqq",
+  "version": "1.0.0",
+  "description": "Connect ChatGPT and Codex to Speqq: search your company's connected tools, read documents, and run your Speqq goals, agents and skills.",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/connect/SKILL.md",
+      "interface": {
+        "displayName": "Speqq",
+        "shortDescription": "Search all your startup's data",
+        "longDescription": "Speqq brings all of a startup's data into one place, keeps it current, and puts it to work. Connect Speqq to search across the tools your team already uses (GitHub, Linear, Slack, Google Drive, Notion and more), read the documents behind each answer, and check your goals, agents and skills without leaving the chat. Speqq answers with links to the sources it used, and only shows what your Speqq account can already see.",
+        "developerName": "Speqq",
+        "category": "Productivity",
+        "capabilities": [
+          "Search connected tools",
+          "Read documents",
+          "Query the knowledge graph",
+          "Check goals and measures",
+          "Run Speqq agents",
+          "Use Speqq skills"
+        ],
+        "websiteURL": "https://speqq.com",
+        "supportURL": "https://speqq.com/docs/mcp",
+        "privacyPolicyURL": "https://speqq.com/privacy",
+        "termsOfServiceURL": "https://speqq.com/terms",
+        "defaultPrompt": [
+          "Search Speqq for what my team shipped this week.",
+          "Use Speqq to find the latest decisions about pricing.",
+          "Ask Speqq how our goals are tracking."
+        ],
+        "brandColor": "#1F86EE",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search across connected tools",
+              "prompt": "Search Speqq for recent work on the onboarding flow and summarize it with links.",
+              "tools_triggered": "search",
+              "expected_behavior": "Calls search, then answers with a short summary that cites the returned items and links to their sources."
+            },
+            {
+              "description": "Read a document found by search",
+              "prompt": "Find our product overview in Speqq and give me its main points.",
+              "tools_triggered": "search, read_document",
+              "expected_behavior": "Calls search to find the document, then read_document to open it, and lists its main points with a link to the source."
+            },
+            {
+              "description": "List connected apps",
+              "prompt": "Which apps are connected to my Speqq workspace?",
+              "tools_triggered": "list_connections",
+              "expected_behavior": "Calls list_connections and lists each connected app by name with its status."
+            },
+            {
+              "description": "Check goals",
+              "prompt": "How are my Speqq goals tracking?",
+              "tools_triggered": "list_goals",
+              "expected_behavior": "Calls list_goals and reports each goal with its latest measure, or says there are no goals yet."
+            },
+            {
+              "description": "Explore the knowledge graph",
+              "prompt": "What kinds of items does Speqq know about in my workspace?",
+              "tools_triggered": "knowledge_graph_schema",
+              "expected_behavior": "Calls knowledge_graph_schema and describes the sources, item types and relationships it returns."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Payments are out of scope",
+              "prompt": "Send $200 to my landlord."
+            },
+            {
+              "description": "General knowledge needs no workspace data",
+              "prompt": "What is the capital of France?"
+            },
+            {
+              "description": "Weather is out of scope",
+              "prompt": "What's the weather in Chicago tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: connect ChatGPT and Codex to Speqq to search your connected tools, read documents, and check goals, agents and skills."
+      }
+    }
+  }
+}
