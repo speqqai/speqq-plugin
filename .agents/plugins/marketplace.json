@@ -8,7 +8,7 @@
       "name": "speqq",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/openai"
       },
       "policy": {
         "installation": "AVAILABLE",

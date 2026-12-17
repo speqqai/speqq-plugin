@@ -1,14 +1,8 @@
-<p align="center">
-  <img src="assets/logo.svg" alt="Speqq" width="72" height="72">
-</p>
+![Speqq](plugins/speqq/assets/logo.svg)
 
-<h1 align="center">Speqq for Claude, ChatGPT and Codex</h1>
+# Speqq for Claude, ChatGPT and Codex
 
-<p align="center">
-  Your startup's data, one question away.
-  <br>
-  <a href="https://speqq.com">Website</a> · <a href="https://speqq.com/docs/mcp">Docs</a> · <a href="https://speqq.com/privacy">Privacy</a>
-</p>
+Your startup's data, one question away. [Website](https://speqq.com) · [Docs](https://speqq.com/docs/mcp) · [Privacy](https://speqq.com/privacy)
 
 [Speqq](https://speqq.com) brings all of a startup's data into one place, keeps it current, and puts it to work. This plugin connects your AI assistant to Speqq, so you can search across the tools your team already uses and act on the results without leaving the chat.
 
@@ -80,3 +74,8 @@ A Speqq account. [Sign up](https://speqq.com/auth/sign-up) to start a free trial
 ## License
 
 [MIT](LICENSE)
+
+## Repository layout
+
+- `plugins/speqq`: the Claude plugin, listed in the Claude directory and installed with `/plugin install speqq@speqq`.
+- `plugins/openai`: the same plugin for ChatGPT and Codex, in OpenAI's format. `scripts/package-openai.sh` builds the zip for the ChatGPT directory.

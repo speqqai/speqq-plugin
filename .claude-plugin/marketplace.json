@@ -15,7 +15,7 @@
       },
       "homepage": "https://speqq.com/docs/mcp",
       "category": "productivity",
-      "source": "./"
+      "source": "./plugins/speqq"
     }
   ]
 }
