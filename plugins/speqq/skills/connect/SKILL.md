@@ -22,7 +22,7 @@ Tell the person which step fits where they are:
 - **Claude (web or desktop):** open **Settings → Connectors**, find **Speqq**, and select **Connect**.
 - **ChatGPT or Codex:** select **Connect** on the Speqq plugin when it asks.
 
-In the browser, sign in to Speqq and approve access. Speqq only shows what the person's Speqq account can already see. Anyone without an account can create one at https://speqq.com/auth/sign-up.
+In the browser, sign in to Speqq and approve access. Speqq only shows what the person's Speqq account can already see. Anyone without an account can sign up at https://speqq.com/auth/sign-up. Speqq is invite-only for now, so without an invite code they join the waitlist.
 
 When they say they're done, call `list_connections` again. If it still asks for sign-in, ask them to repeat the sign-in once, then point them to https://speqq.com/docs/mcp.
 

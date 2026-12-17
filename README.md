@@ -64,7 +64,7 @@ You sign in to Speqq with OAuth in your browser. Speqq never sees your Claude or
 
 ## Requirements
 
-A Speqq account. [Sign up](https://speqq.com/auth/sign-up) to start a free trial. Every Speqq plan includes the MCP server ([pricing](https://speqq.com/pricing)).
+A Speqq account. Speqq is invite-only for now: with an invite code, [create your account](https://speqq.com/auth/sign-up); without one, the same page adds you to the waitlist. Every Speqq plan includes the MCP server ([pricing](https://speqq.com/pricing)).
 
 ## Support
 
