@@ -9,6 +9,7 @@
             "server": "plugin:speqq:speqq",
             "tool": "check_rules",
             "input": {
+              "agent": "claude",
               "hook_event": "${hook_event_name}",
               "chat_id": "${session_id}"
             },
@@ -26,6 +27,7 @@
             "server": "plugin:speqq:speqq",
             "tool": "check_rules",
             "input": {
+              "agent": "claude",
               "hook_event": "${hook_event_name}",
               "chat_id": "${session_id}",
               "shell_command": "${tool_input.command}"
@@ -44,6 +46,7 @@
             "server": "plugin:speqq:speqq",
             "tool": "check_rules",
             "input": {
+              "agent": "claude",
               "hook_event": "${hook_event_name}",
               "chat_id": "${session_id}"
             },
@@ -60,6 +63,7 @@
             "server": "plugin:speqq:speqq",
             "tool": "check_rules",
             "input": {
+              "agent": "claude",
               "hook_event": "${hook_event_name}",
               "chat_id": "${session_id}",
               "already_checked": "${stop_hook_active}"
