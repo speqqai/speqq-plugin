@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "speqq",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Connect ChatGPT and Codex to Speqq: search your company's connected tools, read documents, and run your Speqq goals, agents and skills.",
   "extensions": {
     "com.openai": {

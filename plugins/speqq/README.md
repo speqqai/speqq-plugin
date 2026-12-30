@@ -13,6 +13,7 @@ Your startup's data, one question away. [Website](https://speqq.com) · [Docs](h
 - **Explore your knowledge graph.** Ask how people, projects and decisions connect.
 - **Check goals.** See how your goals and their measures are tracking.
 - **Run agents and skills.** List, run and build Speqq agents, and use your workspace's skills. In Claude Code, Speqq's spec workflows appear as slash commands.
+- **Follow your team's rules (Claude Code).** Block a command, remind Claude of something with every message, or check work before it finishes. Your team writes the rules once in Speqq.
 
 ## Install
 
@@ -28,6 +29,15 @@ In Claude Code:
 ```
 
 Then run `/mcp`, choose **speqq**, and sign in.
+
+#### Rules in Claude Code
+
+Switch rule sets on in a profile in Speqq, choose **Connect** on that profile, and run the lines under **Claude Code**. They install this plugin with that profile and sign you in. Start a new chat, and Speqq says which rules are on.
+
+- The profile applies to every project on your computer. To change it, run the Connect lines from another profile.
+- If you added Speqq by hand with `claude mcp add`, you can remove it with `claude mcp remove speqq`. The plugin replaces it.
+- To update from an earlier version, run `/plugin marketplace update speqq`, then `/plugin update speqq@speqq`.
+- Rules help Claude do the right thing. They are not a security boundary: if Speqq can't be reached or you are signed out, Claude Code keeps working without them.
 
 ### ChatGPT and Codex
 
@@ -55,10 +65,11 @@ Ask your assistant to **"connect Speqq"**, or in Claude Code run `/speqq:connect
 
 ## How it works and what it sends
 
-This plugin contains no code. It does two things:
+This plugin contains no code that runs on your computer. It does three things:
 
 1. It registers one remote MCP server, `https://speqq.com/mcp`. Your assistant talks to Speqq only through that server.
 2. It adds one skill, `connect`, which tells the assistant how to guide you through sign-in and test the connection.
+3. In Claude Code, it asks Speqq to check your rules at four moments: when you send a message, before Claude runs a terminal command, after Claude changes a file, and when Claude finishes. Speqq receives the moment, an ID for the chat, and the terminal command about to run. It doesn't receive your message, your files or Claude's answers through this check, and it doesn't keep the command.
 
 You sign in to Speqq with OAuth in your browser. Speqq never sees your Claude or OpenAI credentials, and your assistant never sees your Speqq password. Speqq only returns data that your Speqq account can already see, and only from the apps your workspace has connected. Your assistant sends Speqq the requests it makes on your behalf, such as search queries. Speqq handles that data under its [privacy policy](https://speqq.com/privacy) and [terms](https://speqq.com/terms).
 

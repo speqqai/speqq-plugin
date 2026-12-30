@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "speqq",
   "displayName": "Speqq",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Connect Claude to Speqq: search your company's connected tools, read documents, and run your Speqq goals, agents and skills from Claude.",
   "author": {
     "name": "Speqq",
@@ -16,7 +16,21 @@
   "mcpServers": {
     "speqq": {
       "type": "http",
-      "url": "https://speqq.com/mcp"
+      "url": "${user_config.server}/g/${user_config.profile}?from=plugin"
+    }
+  },
+  "userConfig": {
+    "profile": {
+      "type": "string",
+      "title": "Speqq profile",
+      "description": "The profile to use. Copy it from Connect in Speqq, or keep main for your Primary profile.",
+      "default": "main"
+    },
+    "server": {
+      "type": "string",
+      "title": "Speqq address",
+      "description": "Keep this as it is unless Speqq gave you another address.",
+      "default": "https://speqq.com/mcp"
     }
   }
 }

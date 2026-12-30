@@ -1,0 +1,73 @@
+{
+  "description": "Asks Speqq to check your team's rules. Holds no rules itself.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:speqq:speqq",
+            "tool": "check_rules",
+            "input": {
+              "hook_event": "${hook_event_name}",
+              "chat_id": "${session_id}"
+            },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:speqq:speqq",
+            "tool": "check_rules",
+            "input": {
+              "hook_event": "${hook_event_name}",
+              "chat_id": "${session_id}",
+              "shell_command": "${tool_input.command}"
+            },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:speqq:speqq",
+            "tool": "check_rules",
+            "input": {
+              "hook_event": "${hook_event_name}",
+              "chat_id": "${session_id}"
+            },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:speqq:speqq",
+            "tool": "check_rules",
+            "input": {
+              "hook_event": "${hook_event_name}",
+              "chat_id": "${session_id}",
+              "already_checked": "${stop_hook_active}"
+            },
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
