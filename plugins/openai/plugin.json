@@ -6,6 +6,7 @@
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/connect/SKILL.md",
+      "hooks": "./hooks/hooks.json",
       "interface": {
         "displayName": "Speqq",
         "shortDescription": "Search all your startup's data",
@@ -86,7 +87,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release: connect ChatGPT and Codex to Speqq to search your connected tools, read documents, and check goals, agents and skills."
+        "release_notes": "Codex can follow your team's Speqq rules when the plugin is installed from its repository."
       }
     }
   }

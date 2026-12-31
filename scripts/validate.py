@@ -38,11 +38,14 @@ if claude_url != agent_url or not str(claude_url).startswith("https://"):
 if claude.get("mcpServers", {}).get("speqq", {}).get("url") != "${user_config.server}/g/${user_config.profile}?from=plugin":
     errors.append("the Claude plugin must connect to the profile the person chose")
 
-hooks = load("plugins/speqq/hooks/hooks.json").get("hooks", {})
-for event, groups in hooks.items():
-    for hook in (hook for group in groups for hook in group.get("hooks", [])):
-        if (hook.get("type"), hook.get("server"), hook.get("tool")) != ("mcp_tool", "plugin:speqq:speqq", "check_rules"):
-            errors.append(f"hooks.json: {event} may only ask Speqq's check_rules tool")
+for plugin, server in (("speqq", "plugin:speqq:speqq"), ("openai", "speqq")):
+    path = f"plugins/{plugin}/hooks/hooks.json"
+    for event, groups in load(path).get("hooks", {}).items():
+        for hook in (hook for group in groups for hook in group.get("hooks", [])):
+            if (hook.get("type"), hook.get("server"), hook.get("tool")) != ("mcp_tool", server, "check_rules"):
+                errors.append(f"{path}: {event} may only ask Speqq's check_rules tool")
+if agent.get("extensions", {}).get("com.openai", {}).get("hooks") != "./hooks/hooks.json":
+    errors.append("plugin.json: Codex loads hooks only when extensions.com.openai.hooks names the file")
 
 interface = agent.get("extensions", {}).get("com.openai", {}).get("interface", {})
 for field, limit in (("displayName", 30), ("shortDescription", 30), ("longDescription", 4000)):
